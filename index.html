@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LPSQ Finance</title>
+<meta name="theme-color" content="#0B1F3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LPSQ Finance">
+<style>
+  html,body{margin:0;height:100%;background:#0B1F3A;font-family:system-ui,sans-serif;color:#fff}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#EEF2F7}
+  .splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+  .splash img{width:96px;height:96px}
+  .splash a{color:#93C5FD;font-size:14px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<!-- ============ GANTI LINK DI BAWAH INI ============ -->
+<script>
+  // Link Web App dari Apps Script (Deploy › Manage deployments), berakhiran /exec
+  const EXEC_URL = 'https://script.google.com/macros/s/AKfycbzLFSu0LDbziC_Q6AXweQ6CnUmZdcMl_-CgQMXXTVRTIQAKlQv-fN2VqeYZhfzwIEAC/exec';
+  // 'iframe'   = tampil penuh seperti aplikasi (paling rapi)
+  // 'redirect' = pakai ini kalau dengan 'iframe' layarnya kosong / minta login terus
+  const MODE = 'iframe';
+</script>
+<!-- ================================================= -->
+
+<div class="splash" id="splash">
+  <img src="icon-192.png" alt="">
+  <div style="font-weight:700;font-size:20px">LPSQ Finance &amp; Budgeting</div>
+  <div style="font-size:13px;color:#93C5FD">Memuat dashboard…</div>
+  <a id="fallback" class="hidden" href="#">Tidak muncul? Ketuk di sini untuk membuka langsung</a>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  const fb = document.getElementById('fallback');
+  fb.href = EXEC_URL;
+  if (MODE === 'redirect') {
+    location.replace(EXEC_URL);
+  } else {
+    const f = document.createElement('iframe');
+    f.src = EXEC_URL;
+    f.allow = 'camera; clipboard-write';
+    f.className = 'hidden';
+    f.onload = () => { f.classList.remove('hidden'); document.getElementById('splash').classList.add('hidden'); };
+    document.body.appendChild(f);
+    setTimeout(() => fb.classList.remove('hidden'), 8000);
+  }
+</script>
+</body>
+</html>
